@@ -1,0 +1,15 @@
+RETRIEVAL REQUEST - Request for copy of transaction records
+ILLUSTRATIVE SAMPLE - synthetic data for the FDE portfolio, not a real document
+
+Case Number: RR-55102
+Network: Visa
+Merchant: DriveSub Subscriptions Inc.
+Transaction Reference: TXN-2026-111203
+Transaction Date: 12 November 2026
+Amount: 62.50 USD
+Customer Email: arjun.m.personal@example.org
+Customer Phone: +1 (415) 555-0103
+Card ending in 1881
+Respond By: 2026-12-24
+
+Please provide the signed rental agreement and itemised toll statement.

@@ -1,0 +1,66 @@
+{
+  "_note": "ILLUSTRATIVE synthetic identity directory: how one customer appears in billing, ticketing, comms and the payment processor.",
+  "customers": [
+    {
+      "customer_id": "C-1001",
+      "name": "Maya Fernandes",
+      "systems": {
+        "billing_email": "maya.fernandes@example.com",
+        "ticketing_emails": [
+          "maya.f.home@example.net"
+        ],
+        "comms_phones": [
+          "+1 415 555 0101"
+        ],
+        "card_last4s": [
+          "4242"
+        ]
+      }
+    },
+    {
+      "customer_id": "C-1002",
+      "name": "Arjun Mehta",
+      "systems": {
+        "billing_email": "arjun.mehta@example.com",
+        "ticketing_emails": [
+          "arjun.m.personal@example.org"
+        ],
+        "comms_phones": [
+          "+1 415 555 0102",
+          "+1 415 555 0112"
+        ],
+        "card_last4s": [
+          "5454"
+        ]
+      }
+    },
+    {
+      "customer_id": "C-1003",
+      "name": "Lena Okafor",
+      "systems": {
+        "billing_email": "lena.okafor@example.com",
+        "ticketing_emails": [],
+        "comms_phones": [
+          "+1 415 555 0103"
+        ],
+        "card_last4s": [
+          "1881"
+        ]
+      }
+    },
+    {
+      "customer_id": "C-1004",
+      "name": "Tom Becker",
+      "systems": {
+        "billing_email": "tom.becker@example.com",
+        "ticketing_emails": [],
+        "comms_phones": [
+          "+1 415 555 0104"
+        ],
+        "card_last4s": [
+          "4242"
+        ]
+      }
+    }
+  ]
+}

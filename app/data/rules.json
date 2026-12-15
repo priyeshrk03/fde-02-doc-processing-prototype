@@ -1,0 +1,235 @@
+{
+  "_note": "ILLUSTRATIVE and simplified. Reason-code lists are a subset for demonstration; verify against current card-network documentation before real use.",
+  "currencies": [
+    "USD",
+    "EUR",
+    "GBP",
+    "INR",
+    "CAD",
+    "AUD",
+    "JPY",
+    "CHF",
+    "SEK",
+    "NZD",
+    "SGD",
+    "AED"
+  ],
+  "max_amount": 100000,
+  "reason_codes": {
+    "Visa": {
+      "10.4": "Other Fraud - Card-Absent Environment",
+      "11.1": "Card Recovery Bulletin",
+      "11.2": "Declined Authorization",
+      "11.3": "No Authorization",
+      "12.1": "Late Presentment",
+      "12.2": "Incorrect Transaction Code",
+      "12.3": "Incorrect Currency",
+      "12.4": "Incorrect Account Number",
+      "12.5": "Incorrect Amount",
+      "12.6": "Duplicate Processing / Paid by Other Means",
+      "12.7": "Invalid Data",
+      "13.1": "Merchandise/Services Not Received",
+      "13.2": "Cancelled Recurring Transaction",
+      "13.3": "Not as Described or Defective",
+      "13.4": "Counterfeit Merchandise",
+      "13.5": "Misrepresentation",
+      "13.6": "Credit Not Processed",
+      "13.7": "Cancelled Merchandise/Services"
+    },
+    "Mastercard": {
+      "4808": "Authorization-related",
+      "4812": "Account Number Not on File",
+      "4831": "Transaction Amount Differs",
+      "4834": "Point-of-Interaction Error",
+      "4837": "No Cardholder Authorization",
+      "4840": "Fraudulent Processing of Transactions",
+      "4841": "Cancelled Recurring Transaction",
+      "4842": "Late Presentment",
+      "4846": "Correct Transaction Currency Code Not Provided",
+      "4849": "Questionable Merchant Activity",
+      "4853": "Cardholder Dispute",
+      "4855": "Goods or Services Not Provided",
+      "4859": "Addendum, No-show, or ATM Dispute",
+      "4860": "Credit Not Processed",
+      "4863": "Cardholder Does Not Recognize",
+      "4870": "Chip Liability Shift",
+      "4871": "Chip/PIN Liability Shift"
+    },
+    "Amex": {
+      "A01": "Charge Amount Exceeds Authorization",
+      "A02": "No Valid Authorization",
+      "A08": "Authorization Approval Expired",
+      "C02": "Credit Not Processed",
+      "C04": "Goods/Services Returned or Refused",
+      "C05": "Goods/Services Cancelled",
+      "C08": "Goods/Services Not Received",
+      "C14": "Paid by Other Means",
+      "C18": "No Show or CARDeposit Cancelled",
+      "C28": "Cancelled Recurring Billing",
+      "C31": "Goods/Services Not as Described",
+      "C32": "Goods/Services Damaged or Defective",
+      "F10": "Missing Imprint",
+      "F14": "Missing Signature",
+      "F24": "No Card Member Authorization",
+      "F29": "Card Not Present",
+      "M10": "Vehicle Rental - Capital Damages",
+      "M49": "Vehicle Rental - Theft or Loss of Use",
+      "P01": "Unassigned Card Number",
+      "P03": "Credit Processed as Charge",
+      "P04": "Charge Processed as Credit",
+      "P05": "Incorrect Charge Amount",
+      "P07": "Late Submission",
+      "P08": "Duplicate Charge",
+      "P22": "Non-Matching Card Number",
+      "P23": "Currency Discrepancy"
+    }
+  },
+  "required_fields": {
+    "chargeback_notification": [
+      {
+        "any_of": [
+          "transaction_id",
+          "arn"
+        ],
+        "severity": "error"
+      },
+      {
+        "any_of": [
+          "case_id"
+        ],
+        "severity": "error"
+      },
+      {
+        "any_of": [
+          "amount"
+        ],
+        "severity": "error"
+      },
+      {
+        "any_of": [
+          "currency"
+        ],
+        "severity": "error"
+      },
+      {
+        "any_of": [
+          "reason_code"
+        ],
+        "severity": "error"
+      },
+      {
+        "any_of": [
+          "card_network"
+        ],
+        "severity": "warning"
+      },
+      {
+        "any_of": [
+          "transaction_date"
+        ],
+        "severity": "warning"
+      },
+      {
+        "any_of": [
+          "response_due_date"
+        ],
+        "severity": "error"
+      }
+    ],
+    "pre_arbitration": [
+      {
+        "any_of": [
+          "transaction_id",
+          "arn"
+        ],
+        "severity": "error"
+      },
+      {
+        "any_of": [
+          "case_id"
+        ],
+        "severity": "error"
+      },
+      {
+        "any_of": [
+          "amount"
+        ],
+        "severity": "error"
+      },
+      {
+        "any_of": [
+          "currency"
+        ],
+        "severity": "error"
+      },
+      {
+        "any_of": [
+          "reason_code"
+        ],
+        "severity": "warning"
+      },
+      {
+        "any_of": [
+          "response_due_date"
+        ],
+        "severity": "error"
+      }
+    ],
+    "retrieval_request": [
+      {
+        "any_of": [
+          "transaction_id",
+          "arn"
+        ],
+        "severity": "error"
+      },
+      {
+        "any_of": [
+          "case_id"
+        ],
+        "severity": "error"
+      },
+      {
+        "any_of": [
+          "amount"
+        ],
+        "severity": "warning"
+      },
+      {
+        "any_of": [
+          "currency"
+        ],
+        "severity": "warning"
+      },
+      {
+        "any_of": [
+          "response_due_date"
+        ],
+        "severity": "error"
+      }
+    ],
+    "customer_complaint": [
+      {
+        "any_of": [
+          "customer_email",
+          "customer_phone",
+          "customer_id"
+        ],
+        "severity": "error"
+      },
+      {
+        "any_of": [
+          "transaction_id"
+        ],
+        "severity": "warning"
+      },
+      {
+        "any_of": [
+          "amount"
+        ],
+        "severity": "warning"
+      }
+    ],
+    "unknown": []
+  }
+}

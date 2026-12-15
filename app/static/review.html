@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Human review</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><h1>Human review</h1><small><a href="/" style="color:#fff">← back to queue</a></small></header>
+<main>
+  <div class="banner">Check every field against the source text. Nothing is final until you approve or reject. ILLUSTRATIVE data only.</div>
+  <div class="card"><b id="title"></b> <span id="status" class="status"></span> · type: <span id="doctype"></span> · extracted by <span id="provider"></span></div>
+  <div class="grid">
+    <div class="card"><h3>Source text</h3><pre id="source"></pre></div>
+    <div>
+      <div class="card"><h3>Flags</h3><ul id="flags"></ul><h4>Identity resolution</h4><ul id="identity"></ul></div>
+      <div class="card">
+        <h3>Extracted fields</h3>
+        <form id="review-form">
+          <div id="fields"></div>
+          <label for="reviewer">Reviewer name</label><input id="reviewer" required>
+          <label for="note">Note (optional)</label><textarea id="note" rows="2"></textarea>
+          <p><button type="button" class="approve" data-decision="approve">Approve</button>
+             <button type="button" class="reject" data-decision="reject">Reject</button> <span id="msg"></span></p>
+        </form>
+      </div>
+      <div class="card"><h3>Audit trail</h3><ul id="audit"></ul></div>
+    </div>
+  </div>
+</main>
+<script>
+var FIELDS = ['transaction_id','case_id','arn','amount','currency','transaction_date','response_due_date','customer_name',
+  'customer_email','customer_phone','card_last4','customer_id','reason_code','card_network','merchant_name'];
+var docId = decodeURIComponent(location.pathname.split('/').pop());
+function el(tag, text, cls) { var e = document.createElement(tag); if (text !== undefined && text !== null) e.textContent = text; if (cls) e.className = cls; return e; }
+function render(doc) {
+  document.getElementById('title').textContent = doc.filename;
+  document.getElementById('status').textContent = doc.status.replace('_', ' ');
+  document.getElementById('doctype').textContent = doc.extraction.document_type.replace(/_/g, ' ');
+  document.getElementById('provider').textContent = doc.extraction.provider;
+  document.getElementById('source').textContent = doc.text;
+  var flagged = {};
+  var ul = document.getElementById('flags'); ul.innerHTML = '';
+  if (!doc.flags.length) ul.appendChild(el('li', 'No flags.'));
+  doc.flags.forEach(function (f) {
+    if (f.field && f.severity !== 'info') flagged[f.field] = true;
+    var li = el('li'); li.appendChild(el('span', f.severity.toUpperCase() + ' ' + f.code, f.severity === 'error' ? 'err' : (f.severity === 'warning' ? 'warn' : 'info')));
+    li.appendChild(document.createTextNode(': ' + f.message)); ul.appendChild(li);
+  });
+  var idl = document.getElementById('identity'); idl.innerHTML = '';
+  doc.identity.match_reasons.forEach(function (r) { idl.appendChild(el('li', r)); });
+  if (doc.identity.ledger_customer_id) idl.appendChild(el('li', 'Ledger owner of transaction: ' + doc.identity.ledger_customer_id));
+  if (!idl.children.length) idl.appendChild(el('li', 'No matches.'));
+  var values = doc.reviewed_fields || doc.extraction.fields;
+  var box = document.getElementById('fields'); box.innerHTML = '';
+  FIELDS.forEach(function (name) {
+    var lab = el('label', name.replace(/_/g, ' ')); lab.htmlFor = 'f_' + name;
+    var inp = el('input'); inp.id = 'f_' + name; inp.name = name;
+    inp.value = values[name] === null || values[name] === undefined ? '' : values[name];
+    if (doc.extraction.evidence[name]) inp.title = 'Source: ' + doc.extraction.evidence[name];
+    if (flagged[name]) inp.className = 'flagged';
+    box.appendChild(lab); box.appendChild(inp);
+  });
+  var al = document.getElementById('audit'); al.innerHTML = '';
+  doc.audit.forEach(function (a) { al.appendChild(el('li', a.at + ' · ' + a.actor + ' · ' + a.action + ' · ' + JSON.stringify(a.details))); });
+}
+async function load() {
+  var r = await fetch('/api/documents/' + encodeURIComponent(docId));
+  if (!r.ok) { document.getElementById('title').textContent = 'Document not found'; return; }
+  render(await r.json());
+}
+document.querySelectorAll('button[data-decision]').forEach(function (btn) {
+  btn.addEventListener('click', async function () {
+    var msg = document.getElementById('msg'); var reviewer = document.getElementById('reviewer').value.trim();
+    if (!reviewer) { msg.textContent = 'Enter your name first.'; msg.className = 'err'; return; }
+    var fields = {};
+    FIELDS.forEach(function (name) { var v = document.getElementById('f_' + name).value.trim(); fields[name] = v === '' ? null : (name === 'amount' ? Number(v) : v); });
+    var body = { reviewer: reviewer, decision: btn.dataset.decision, fields: fields, note: document.getElementById('note').value || null };
+    var r = await fetch('/api/documents/' + encodeURIComponent(docId) + '/review', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    var j = await r.json();
+    if (!r.ok) { msg.textContent = 'Error: ' + JSON.stringify(j.detail); msg.className = 'err'; return; }
+    msg.className = ''; msg.textContent = 'Saved: ' + j.status + '.'; render(j);
+  });
+});
+load();
+<\/script>
+</body>
+</html>

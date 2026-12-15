@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispute Document Intake</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><h1>Dispute Document Intake</h1><small>FDE portfolio prototype · provider: <span id="provider">…</span></small></header>
+<main>
+  <div class="banner">ILLUSTRATIVE prototype. Use only synthetic documents (see <code>samples/</code>). Data is kept in memory and lost on restart.</div>
+  <div class="card">
+    <h3>Upload a dispute document</h3>
+    <form id="upload-form">
+      <input type="file" id="file" name="file" accept=".pdf,.txt,.eml,.png,.jpg,.jpeg" required>
+      <p><button type="submit">Upload &amp; extract</button> <span id="upload-msg"></span></p>
+    </form>
+  </div>
+  <div class="card">
+    <h3>Review queue (sorted by response due date)</h3>
+    <table>
+      <thead><tr><th>Due</th><th>File</th><th>Type</th><th>Amount</th><th>Flags</th><th>Status</th><th></th></tr></thead>
+      <tbody id="queue"><tr><td colspan="7">No documents yet.</td></tr></tbody>
+    </table>
+  </div>
+</main>
+<script>
+function el(tag, text, cls) { var e = document.createElement(tag); if (text !== undefined && text !== null) e.textContent = text; if (cls) e.className = cls; return e; }
+async function loadHealth() {
+  var r = await fetch('/api/health'); var j = await r.json();
+  document.getElementById('provider').textContent = j.provider;
+}
+async function loadQueue() {
+  var r = await fetch('/api/documents'); var docs = await r.json();
+  var tbody = document.getElementById('queue'); tbody.innerHTML = '';
+  if (!docs.length) { var tr = el('tr'); var td = el('td', 'No documents yet.'); td.colSpan = 7; tr.appendChild(td); tbody.appendChild(tr); return; }
+  docs.forEach(function (d) {
+    var tr = el('tr');
+    tr.appendChild(el('td', d.response_due_date || '—'));
+    tr.appendChild(el('td', d.filename));
+    tr.appendChild(el('td', d.document_type.replace(/_/g, ' ')));
+    tr.appendChild(el('td', d.amount !== null ? d.amount.toFixed(2) + ' ' + (d.currency || '') : '—'));
+    var flags = el('td'); flags.appendChild(el('span', d.errors + ' errors', d.errors ? 'err' : ''));
+    flags.appendChild(document.createTextNode(' · ')); flags.appendChild(el('span', d.warnings + ' warnings', d.warnings ? 'warn' : ''));
+    tr.appendChild(flags);
+    var st = el('td'); st.appendChild(el('span', d.status.replace('_', ' '), 'status')); tr.appendChild(st);
+    var link = el('td'); var a = el('a', 'Review →'); a.href = '/review/' + encodeURIComponent(d.id); link.appendChild(a); tr.appendChild(link);
+    tbody.appendChild(tr);
+  });
+}
+document.getElementById('upload-form').addEventListener('submit', async function (ev) {
+  ev.preventDefault();
+  var msg = document.getElementById('upload-msg'); var input = document.getElementById('file');
+  if (!input.files.length) return;
+  var fd = new FormData(); fd.append('file', input.files[0]);
+  msg.textContent = 'Processing…';
+  var r = await fetch('/api/documents', { method: 'POST', body: fd });
+  var j = await r.json();
+  if (!r.ok) { msg.textContent = 'Error: ' + (j.detail || r.status); msg.className = 'err'; return; }
+  msg.className = ''; msg.textContent = 'Extracted ' + j.extraction.document_type.replace(/_/g, ' ') + ' with ' + j.flags.length + ' flag(s).';
+  input.value = ''; loadQueue();
+});
+loadHealth(); loadQueue();
+<\/script>
+</body>
+</html>

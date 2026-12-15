@@ -1,0 +1,12 @@
+From: Arjun M <arjun.m.personal@example.org>
+To: support@drivesub.example
+Subject: Charged twice for my subscription
+
+[ILLUSTRATIVE SAMPLE - synthetic data for the FDE portfolio, not a real document]
+
+Hi, I was charged $149.00 on November 5, 2026 for my car subscription but I had already
+paused my plan. My bank says I can raise a chargeback, but I'd rather you just fix it.
+Please refund the charge. My phone is +1 415 555 0112 if you need to call.
+
+Thanks,
+Arjun

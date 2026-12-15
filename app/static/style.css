@@ -1,0 +1,13 @@
+body{font-family:system-ui,sans-serif;margin:0;background:#f6f7f9;color:#1d2330}
+header{background:#1f3a5f;color:#fff;padding:12px 24px}header h1{margin:0;font-size:20px}
+header small{opacity:.8}main{padding:20px 24px;max-width:1300px;margin:auto}
+.banner{background:#fff4d6;border:1px solid #e8c766;padding:8px 12px;border-radius:6px;margin-bottom:16px;font-size:14px}
+.card{background:#fff;border:1px solid #dde1e7;border-radius:8px;padding:16px;margin-bottom:16px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid #e5e8ec;padding:6px 8px;text-align:left}
+.err{color:#b00020;font-weight:600}.warn{color:#9a6700;font-weight:600}.info{color:#3557a7}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}pre{white-space:pre-wrap;font-size:13px;background:#fafbfc;
+border:1px solid #e5e8ec;padding:10px;max-height:70vh;overflow:auto}label{display:block;font-size:12px;color:#555;margin-top:6px}
+input,textarea,select{width:100%;padding:5px;box-sizing:border-box;font-size:14px}.flagged{border:2px solid #b00020}
+button{padding:8px 14px;margin-right:8px;border-radius:6px;border:1px solid #888;cursor:pointer}
+.approve{background:#1f7a3a;color:#fff;border-color:#1f7a3a}.reject{background:#b00020;color:#fff;border-color:#b00020}
+.status{display:inline-block;padding:2px 8px;border-radius:10px;background:#e5e8ec;font-size:12px}

@@ -1,0 +1,50 @@
+{
+  "_note": "ILLUSTRATIVE synthetic ledger. Not real data.",
+  "transactions": [
+    {
+      "transaction_id": "TXN-2026-100301",
+      "customer_id": "C-1001",
+      "amount": 149,
+      "currency": "USD",
+      "date": "2026-10-03",
+      "card_last4": "4242",
+      "description": "Monthly subscription - October"
+    },
+    {
+      "transaction_id": "TXN-2026-110301",
+      "customer_id": "C-1001",
+      "amount": 149,
+      "currency": "USD",
+      "date": "2026-11-03",
+      "card_last4": "4242",
+      "description": "Monthly subscription - November"
+    },
+    {
+      "transaction_id": "TXN-2026-110502",
+      "customer_id": "C-1002",
+      "amount": 149,
+      "currency": "USD",
+      "date": "2026-11-05",
+      "card_last4": "5454",
+      "description": "Monthly subscription - November"
+    },
+    {
+      "transaction_id": "TXN-2026-110904",
+      "customer_id": "C-1004",
+      "amount": 320,
+      "currency": "USD",
+      "date": "2026-11-09",
+      "card_last4": "4242",
+      "description": "Damage fee - rear bumper"
+    },
+    {
+      "transaction_id": "TXN-2026-111203",
+      "customer_id": "C-1003",
+      "amount": 62.5,
+      "currency": "USD",
+      "date": "2026-11-12",
+      "card_last4": "1881",
+      "description": "Toll charges - October"
+    }
+  ]
+}
